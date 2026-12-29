@@ -101,6 +101,7 @@ async function req<T>(path: string, init: RequestInit = {}): Promise<T> {
   if (
     path.startsWith('/api/admin') ||
     path.startsWith('/api/feedback') ||
+    path.startsWith('/api/agent') ||
     path.startsWith('/api/ghana/runs')
   ) {
     const token = getAdminToken();

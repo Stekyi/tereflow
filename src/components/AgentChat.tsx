@@ -115,6 +115,7 @@ export default function AgentChat() {
                   Answers come from Tereflow&rsquo;s own calculated trade data. Every figure is checked against that data before you see it.
                   The agent is part of Premium.
                 </p>
+                {status.signed_in && status.tier === 'premium' && status.tier_expires_at && <p className="small">Your premium ended on {status.tier_expires_at.slice(0, 10)}. Renew it to use the agent.</p>}
                 {status.signed_in ? (
                   <button className="btn primary block" type="button" onClick={() => { setOpen(false); nav('/upgrade'); }}>See Premium</button>
                 ) : (

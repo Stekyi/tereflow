@@ -31,9 +31,10 @@ async function bump(env: Env, day: string, userId: string): Promise<void> {
 agent.get('/status', async (c) => {
   const s = await loadSettings(c.env);
   const u = await currentUser(c.req.raw, c.env);
-  const allowed = isEntitled(u) || u?.role === 'admin';
-  const left = u && allowed ? Math.max(0, s.daily_user_cap - (await used(c.env, today(), u.id))) : 0;
-  return json({ enabled: s.enabled, signed_in: !!u, allowed: s.enabled && allowed, left_today: s.enabled ? left : 0, daily_cap: s.daily_user_cap }, 200, { 'cache-control': 'no-store' });
+  const adminCall = isAdmin(c.req.raw, c.env);
+  const allowed = isEntitled(u) || u?.role === 'admin' || adminCall;
+  const left = allowed ? (adminCall ? s.daily_user_cap : Math.max(0, s.daily_user_cap - (await used(c.env, today(), u?.id ?? '')))) : 0;
+  return json({ enabled: s.enabled, signed_in: !!u || adminCall, tier: u?.tier ?? null, tier_expires_at: u?.tier_expires_at ?? null, allowed: s.enabled && allowed, left_today: s.enabled ? left : 0, daily_cap: s.daily_user_cap }, 200, { 'cache-control': 'no-store' });
 });
 
 agent.post('/chat', async (c) => {

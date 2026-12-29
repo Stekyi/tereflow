@@ -1,4 +1,4 @@
-export interface AgentStatus { enabled: boolean; signed_in: boolean; allowed: boolean; left_today: number; daily_cap: number }
+export interface AgentStatus { enabled: boolean; signed_in: boolean; tier?: string | null; tier_expires_at?: string | null; allowed: boolean; left_today: number; daily_cap: number }
 export interface AgentLink { label: string; url: string }
 export interface AgentState { countries?: string[]; origin?: string | null; dest?: string | null; hs6?: string | null; route?: string }
 export interface AgentReply {

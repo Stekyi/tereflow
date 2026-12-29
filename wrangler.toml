@@ -27,6 +27,10 @@ account_id = "7d45a565f13b85b72350bca2cc8c4d09"
 # populate the new file.
 
 # Serve the built React SPA straight from the Worker.
+# Workers AI: the assistant's language model and its embeddings (free daily allowance, no card).
+[ai]
+binding = "AI"
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"

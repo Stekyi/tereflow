@@ -3317,3 +3317,19 @@ html, body { overflow-x: clip; }
 .cr-section {
   scroll-margin-top: 112px;
 }
+
+/* --- agent chat ------------------------------------------------------------ */
+.fab.fab-agent { width: auto; min-width: 50px; padding: 0 16px 0 14px; border-radius: 26px; gap: 8px; }
+.fab-agent .fab-label { font-size: 14px; font-weight: 650; letter-spacing: 0.01em; }
+.fab-agent::after { display: none; }
+.ag-panel { display: flex; flex-direction: column; max-height: min(720px, calc(100dvh - 36px)); }
+.ag-log { flex: 1; min-height: 220px; max-height: 46dvh; overflow: auto; display: flex; flex-direction: column; gap: 10px; padding: 4px 2px 8px; }
+.ag-msg { max-width: 92%; padding: 9px 12px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface-2); }
+.ag-msg.user { align-self: flex-end; background: var(--ink); color: #fff; border-color: var(--ink); }
+.ag-msg.assistant { align-self: flex-start; }
+.ag-line { margin: 0 0 6px; line-height: 1.45; overflow-wrap: anywhere; }
+.ag-line:last-child { margin-bottom: 0; }
+.ag-links { margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.ag-input { display: flex; gap: 8px; margin-top: 8px; }
+.ag-input input { flex: 1; min-width: 0; }
+.ag-gate { padding: 4px 0 2px; }

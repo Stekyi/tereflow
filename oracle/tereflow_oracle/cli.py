@@ -301,6 +301,12 @@ def main(argv=None):
     pi.add_argument("--limit", type=int, help="stop after this many products")
     pi.add_argument("--dry-run", action="store_true", help="compute and print, write nothing")
     pi.add_argument("--init", action="store_true", help="create the tables first")
+    ag = sub.add_parser("agent", help="assistant data: create tables, compute trade corridors, build the knowledge index (embeddings via the Worker)")
+    ag.add_argument("--init", action="store_true", help="create the assistant tables")
+    ag.add_argument("--corridors", action="store_true", help="compute corridor and country briefs from the stored trade facts")
+    ag.add_argument("--index", action="store_true", help="embed the knowledge documents and product names into the vector table")
+    ag.add_argument("--dry-run", action="store_true")
+    ag.add_argument("--site", default=None, help="site base URL for embeddings (default PUBLIC_SITE_URL or https://tereflow.tiwaak.com)")
     ig = sub.add_parser("intel-gravity", help="fit the PPML gravity model per HS chapter and store trade potential vs observed (needs the CEPII file once)")
     io = sub.add_parser("intel-io", help="HS to industry concordance and the FIGARO production network (Leontief) tables")
     io.add_argument("--init", action="store_true", help="create the tables first")
@@ -378,7 +384,6 @@ def main(argv=None):
         if a.icio or a.icio_file:
             from . import icio
             if a.icio_file:
-                import os
                 try:
                     rep = icio.run_file(conn, a.icio_file, os.path.basename(a.icio_file), write=not a.dry_run)
                     print(json.dumps({"loaded_columns": rep["columns"], "year": rep["meta"]["year"], "balance": rep["meta"]["balance_check"], "validation": rep["meta"]["validation"]}, indent=1))
@@ -390,6 +395,21 @@ def main(argv=None):
         if a.mrio:
             r = mrio.run(conn, year=a.year, write=not a.dry_run)
             print(json.dumps(r["meta"]["validation"], indent=1))
+        return
+    elif a.cmd == "agent":
+        from . import agent_data, agent_index
+        if a.init:
+            agent_data.create_tables(conn)
+        if a.corridors:
+            payloads = agent_data.build_corridors(conn)
+            if a.dry_run:
+                import json as _j
+                print(_j.dumps(payloads.get(("GHA", "NGA")), indent=1)[:6000])
+                print(f"{len(payloads)} payloads (dry run, nothing stored)")
+            else:
+                print(f"{agent_data.store_corridors(conn, payloads)} corridor and country briefs stored")
+        if a.index:
+            agent_index.run(conn, site=a.site, dry_run=a.dry_run)
         return
     elif a.cmd == "intel-gravity":
         from . import gravity, product_intel

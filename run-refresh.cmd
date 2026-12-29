@@ -24,6 +24,9 @@ REM Product intelligence (demand, supply, concentration, competitiveness, pressu
 python -u -m tereflow_oracle product-intel >> "..\%LOG%" 2>&1
 REM OECD ICIO files an operator uploaded in Admin (Product intelligence) are checked and loaded; a file that does not balance is refused with reasons.
 python -u -m tereflow_oracle intel-io --icio >> "..\%LOG%" 2>&1
+REM Assistant: corridor and country briefs from the stored trade facts (about 4 minutes), then new or changed knowledge passages are embedded. Needs the website to be reachable.
+python -u -m tereflow_oracle agent --corridors >> "..\%LOG%" 2>&1
+python -u -m tereflow_oracle agent --index >> "..\%LOG%" 2>&1
 cd ..
 python scripts\national\national_load.py freshness >> "%LOG%" 2>&1
 call npm run snapshots >> "%LOG%" 2>&1

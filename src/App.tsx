@@ -2,7 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { NavLink, Navigate, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { Skeletons } from './components/ui';
 import { Logo } from './components/Brand';
-import FeedbackButton from './components/FeedbackButton';
+import AgentChat from './components/AgentChat';
 import PageInfo from './components/PageInfo';
 import { useSession } from './lib/auth';
 import { PageTitleContext } from './lib/pageTitle';
@@ -307,7 +307,7 @@ export default function App() {
         />
       </nav>
 
-      <FeedbackButton />
+      <AgentChat />
       <PageInfo />
     </div>
     </PageTitleContext.Provider>

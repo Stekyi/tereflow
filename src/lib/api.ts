@@ -37,6 +37,7 @@ import type { Severity, ValidationReport } from '../../shared/csv/validate';
 import type { DatasetCode } from '../../shared/csv/schema';
 import type { TradeSandboxResponse } from '../../shared/trade-sandbox';
 import type { CountryCoverage } from '../../shared/coverage';
+import type { AgentReply, AgentSettings, AgentState, AgentStats, AgentStatus } from './agent-types';
 import type { IntelAdminIcio, IntelGravity, IntelIo, IntelListRow, IntelMapping, IntelRegion, ProductIntel } from './intel-types';
 import type { CreditAdminOverview, CreditCountry, CreditCountryRow, CreditHistory, CreditQueueFile } from './credit-types';
 
@@ -1177,6 +1178,20 @@ export const api = {
       xhr.send(file);
     }),
     icioRemove: (name: string) => req<{ ok: true }>(`/api/admin/intel/icio/${encodeURIComponent(name)}`, { method: 'DELETE' }),
+  },
+  agent: {
+    status: () => req<AgentStatus>('/api/agent/status'),
+    chat: (message: string, history: { role: 'user' | 'assistant'; content: string }[], state?: AgentState) =>
+      req<AgentReply>('/api/agent/chat', { method: 'POST', body: JSON.stringify({ message, history, state }) }),
+  },
+  agentAdmin: {
+    settings: () => req<AgentSettings>('/api/admin/agent/settings'),
+    save: (patch: Partial<Pick<AgentSettings, 'enabled' | 'provider' | 'model' | 'base_url' | 'daily_user_cap' | 'daily_global_cap' | 'max_output_tokens'>>) =>
+      req<AgentSettings>('/api/admin/agent/settings', { method: 'PUT', body: JSON.stringify(patch) }),
+    setToken: (token: string) => req<AgentSettings>('/api/admin/agent/token', { method: 'PUT', body: JSON.stringify({ token }) }),
+    clearToken: () => req<AgentSettings>('/api/admin/agent/token', { method: 'DELETE' }),
+    test: () => req<{ ok: boolean; model?: string; reply?: string; ms?: number; kind?: string; message?: string }>('/api/admin/agent/test', { method: 'POST', body: '{}' }),
+    stats: () => req<AgentStats>('/api/admin/agent/stats'),
   },  intel: {
     list: (q = '') => req<{ products: IntelListRow[] }>(`/api/intel${q ? `?q=${encodeURIComponent(q)}` : ''}`),
     product: (hs6: string) => req<ProductIntel>(`/api/intel/${encodeURIComponent(hs6)}`),

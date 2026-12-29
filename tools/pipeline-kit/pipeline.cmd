@@ -28,6 +28,7 @@ if /i "%~1"=="credit-check" %PY% -m tereflow_oracle credit-check %2 %3 %4 %5 %6 
 if /i "%~1"=="intel"        %PY% -u -m tereflow_oracle product-intel %2 %3 %4 %5 %6 & goto :eof
 if /i "%~1"=="intel-io"     %PY% -u -m tereflow_oracle intel-io %2 %3 %4 %5 %6 & goto :eof
 if /i "%~1"=="intel-gravity" %PY% -u -m tereflow_oracle intel-gravity %2 %3 %4 %5 %6 & goto :eof
+if /i "%~1"=="agent"        %PY% -u -m tereflow_oracle agent %2 %3 %4 %5 %6 & goto :eof
 if /i "%~1"=="worldbank"    %PY% -u -m tereflow_oracle worldbank %2 %3 %4 & goto :eof
 if /i "%~1"=="finance"      %PY% scripts\finance\bank_load.py %2 %3 %4 %5 %6 & goto :eof
 if /i "%~1"=="finance-check" %PY% scripts\finance\bank_template.py check %2 %3 %4 & goto :eof
@@ -51,6 +52,7 @@ echo   intel [--hs 090111] [--dry-run]   product intelligence: demand, supply, c
 echo   intel-io --icio             check and load OECD ICIO files uploaded in Admin; or --icio-file FILE.zip [--dry-run] to check one from this PC
 echo   intel-io --init --concordance --mrio   HS to industry bridge (UN tables) and the FIGARO production network (about 3 minutes plus downloads); run when Eurostat publishes a new year
 echo   intel-gravity [--geo dist_cepii.xls]   gravity model per HS chapter (slow: tens of minutes); run after a new trade year
+echo   agent --corridors   assistant: rebuild the country-pair and country briefs from stored trade (about 4 minutes); agent --index embeds new knowledge passages (needs the website up); agent --init creates its tables
 echo   worldbank                   refresh World Bank indicators
 echo   finance-check FILE.xlsx     check a bank workbook;  finance load FILE.xlsx [--dry-run] [--replace] loads it
 echo   national load FILE.xlsx     load national statistics (see README)

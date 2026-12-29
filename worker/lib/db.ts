@@ -11,6 +11,7 @@ export interface Env {
   ASSETS: Fetcher;
   /** Operator-uploaded photographs. */
   MEDIA: R2Bucket;
+  AI?: Ai;
   APP_NAME: string;
   ADMIN_EMAILS: string;
   ADMIN_TOKEN?: string;
